@@ -1,0 +1,191 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "zfipaygrp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.20" },
+    "title": "Payables Grouping",
+    "description": "Maintain payables grouping",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.34.0",
+      "toolsId": "bc5d32e1-31b5-4681-a7c4-3ac792746fb7"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": { "localUri": "annotations/annotation.xml" }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsb_fi_pay_grp/srvd/sap/zfi_pay_grp/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": ["annotation"],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zfi_pay_grp-Display": {
+          "semanticObject": "zfi_pay_grp",
+          "action": "Display",
+          "title": "Payables TMG",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://table-view",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.12",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.unified": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "zfipaygrp.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": { "css": [] },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController#zfipaygrp::GroupingList": {
+            "controllerName": "zfipaygrp.ext.controller.GroupingList"
+          }
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        { "pattern": ":?query:", "name": "GroupingList", "target": "GroupingList" },
+        { "pattern": "Grouping({key}):?query:", "name": "GroupingObjectPage", "target": "GroupingObjectPage" },
+        { "pattern": "Upload:?query:", "name": "UploadList", "target": "UploadList" },
+        { "pattern": "Upload({key}):?query:", "name": "UploadObjectPage", "target": "UploadObjectPage" },
+        { "pattern": "Upload({key})/_Rows({key2}):?query:", "name": "PreviewRowObjectPage", "target": "PreviewRowObjectPage" }
+      ],
+      "targets": {
+        "GroupingList": {
+          "type": "Component",
+          "id": "GroupingList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Grouping",
+              "variantManagement": "Page",
+              "initialLoad": "Disabled",
+              "navigation": {
+                "Grouping": { "detail": { "route": "GroupingObjectPage" } }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": { "type": "GridTable" },
+                  "actions": {
+                    "OpenUpload": {
+                      "press": ".extension.zfipaygrp.ext.controller.GroupingList.openUpload",
+                      "text": "Upload Excel",
+                      "requiresSelection": false,
+                      "enabled": true,
+                      "visible": true,
+                      "position": { "placement": "After", "anchor": "StandardAction::Create" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "GroupingObjectPage": {
+          "type": "Component",
+          "id": "GroupingObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": { "editableHeaderContent": false, "contextPath": "/Grouping" }
+          }
+        },
+        "UploadList": {
+          "type": "Component",
+          "id": "UploadList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Upload",
+              "variantManagement": "Page",
+              "initialLoad": "Disabled",
+              "navigation": {
+                "Upload": { "detail": { "route": "UploadObjectPage" } }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": { "type": "ResponsiveTable" }
+                }
+              }
+            }
+          }
+        },
+        "UploadObjectPage": {
+          "type": "Component",
+          "id": "UploadObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Upload",
+              "navigation": {
+                "_Rows": { "detail": { "route": "PreviewRowObjectPage" } }
+              }
+            }
+          }
+        },
+        "PreviewRowObjectPage": {
+          "type": "Component",
+          "id": "PreviewRowObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": { "editableHeaderContent": false, "contextPath": "/Upload/_Rows" }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": { "registrationIds": [], "archeType": "transactional" },
+  "sap.fe": { "app": { "enableLazyLoading": true } }
+}
