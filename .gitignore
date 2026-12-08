@@ -7,4 +7,7 @@ mta_archives
 mta-*
 resources
 archive.zip
-.*_mta_build_tmp
+.*_mta_build_tmpnode_modules/
+dist/
+*.tar
+*.zip
